@@ -1,0 +1,2237 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>EventQR Live by SakiiEvent — Live Event Hub, QR Media Sync &amp; Memory Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#090B10',
+            charcoal: '#111520',
+            carddark: '#161B28',
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #090B10;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    .glass-panel {
+      background: rgba(22, 27, 40, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(22, 27, 40, 0.9));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+      color: #090B10;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px -6px rgba(245, 158, 11, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes syncWave {
+      0% { transform: scale(0.97); opacity: 0.85; }
+      50% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .sync-flash {
+      animation: syncWave 0.4s ease-out;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0.4; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-slide-in {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (max-width: 640px) {
+      #guest-demo .hero-copy {
+        text-align: left;
+      }
+      #guest-demo .hero-copy > * + * {
+        margin-top: 13px;
+      }
+      #guest-demo .hero-copy > div:first-child {
+        max-width: 100%;
+        gap: 6px 8px;
+        padding: 6px 10px;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      #guest-demo .hero-copy h1 {
+        max-width: 100%;
+        font-size: clamp(23px, 6.5vw, 26px);
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        text-align: left;
+      }
+      #guest-demo .hero-copy > p:first-of-type {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.62;
+        letter-spacing: 0.004em;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-16 sm:pb-0">
+
+  <!-- Ambient Top Background Glow -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="absolute -top-36 left-1/4 h-80 w-80 sm:h-96 sm:w-96 rounded-full bg-amber-500/10 blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-24 h-80 w-80 sm:h-96 sm:w-96 rounded-full bg-emerald-500/5 blur-[130px]"></div>
+  </div>
+
+  <!-- 1. STICKY MOBILE-FIRST GLASS NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090B10]/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-3.5 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-obsidian shadow-lg shadow-amber-500/20">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm12 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zM3 16a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm12 0h2m4 0h-2m0 0v2m0 4v-2m-4 2h2" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="truncate text-base sm:text-lg font-extrabold tracking-tight text-white">EventQR <span class="text-amber-400">Live</span></span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              Live
+            </span>
+          </div>
+          <p class="truncate text-[10px] sm:text-[11px] font-semibold tracking-wider text-amber-300/90 uppercase">By SakiiEvent • ₹8,999 / Event</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#guest-demo" class="hover:text-amber-400 transition">Live Demo</a>
+        <a href="#real-app-screens" class="hover:text-amber-400 transition">App Screens (11)</a>
+        <a href="#how-it-works" class="hover:text-amber-400 transition">A-to-Z Flow</a>
+        <a href="#studio-simulator" class="hover:text-amber-400 transition">Studio → Guest Sync</a>
+        <a href="#post-event-report" class="hover:text-amber-400 transition">Memory Report</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#real-app-screens" class="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
+          📸 View Screens
+        </a>
+        <a href="#book-now" class="gold-btn rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm shadow-md whitespace-nowrap">
+          Book Your Event
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. MOBILE-FIRST HERO + FULL WORKING INTERACTIVE GUEST MOBILE VIEWER -->
+  <section id="guest-demo" class="relative z-10 mx-auto max-w-7xl px-3.5 pt-7 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      
+      <!-- Left Pitch & Value Proposition -->
+      <div class="hero-copy lg:col-span-7 text-left space-y-4 sm:space-y-5">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-amber-300">
+          <span>🏛️ Powered by <strong class="text-white">SakiiEvent</strong></span>
+          <span class="text-amber-500/60">•</span>
+          <span class="text-emerald-400 font-bold">Enterprise Event Experience</span>
+        </div>
+
+        <h1 class="text-left text-[26px] leading-[1.16] sm:text-4xl lg:text-[52px] font-extrabold tracking-tight text-white">
+          One QR Scan. Your Entire Event—<span class="gold-gradient-text">Live, Synced &amp; Unforgettable.</span>
+        </h1>
+
+        <p class="max-w-xl text-left text-xs sm:text-sm leading-relaxed text-slate-300">
+          From <strong class="text-white">SakiiEvent Studio Admin</strong> to every guest's mobile screen in real time: digital invitations, auto-compressed HD photos &amp; videos, <strong class="text-amber-300">Decoration Drawer albums</strong>, live ceremony schedule, food &amp; drinks feast, guest wishes, and a <strong class="text-emerald-400">complete post-event memory report</strong>.
+        </p>
+
+        <!-- Key Trust Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+          <div class="glass-panel rounded-2xl p-3 sm:p-3.5">
+            <div class="text-lg sm:text-2xl font-extrabold text-amber-400">Studio</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Full Admin Control</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3 sm:p-3.5">
+            <div class="text-lg sm:text-2xl font-extrabold text-emerald-400">0 Sec</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">No App Download</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3 sm:p-3.5">
+            <div class="text-lg sm:text-2xl font-extrabold text-white">Live Push</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Zero-Refresh Sync</div>
+          </div>
+          <div class="glass-panel rounded-2xl p-3 sm:p-3.5">
+            <div class="text-lg sm:text-2xl font-extrabold text-amber-300">A-to-Z</div>
+            <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Post-Event Report</div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <a href="#book-now" class="gold-btn inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm sm:text-base text-center">
+            <span>Book Your Event with SakiiEvent</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#real-app-screens" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition text-center">
+            <span>📸 Explore All 11 App Screens</span>
+          </a>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-slate-400 flex items-center gap-2">
+          <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+          <span>Tap <strong class="text-white">Photos</strong> or <strong class="text-white">Videos</strong>, scroll <strong class="text-white">Trending &amp; Albums</strong>, or tap <strong class="text-white">☰</strong> on Home or Media screens!</span>
+        </p>
+      </div>
+
+      <!-- Right Interactive Guest Mobile Viewer Simulator -->
+      <div class="lg:col-span-5 flex flex-col items-center w-full">
+        <div class="mb-2.5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-300">
+          <span>📱 Working Guest QR App Demo</span>
+          <span class="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">INTERACTIVE</span>
+        </div>
+
+        <div id="guestPhoneFrame" class="relative w-full max-w-[380px] rounded-[2.4rem] border-[6px] border-slate-800 bg-[#FAF7F2] text-slate-900 shadow-[0_25px_70px_-15px_rgba(245,158,11,0.3)] overflow-hidden transition-all">
+          
+          <!-- Top Phone Notch & Dynamic Header Bar -->
+          <div class="bg-[#FAF7F2] px-4 pt-2.5 pb-2.5 border-b border-stone-200/90">
+            <div class="mx-auto mb-2 h-1.5 w-16 rounded-full bg-stone-300"></div>
+
+            <!-- HOME HEADER -->
+            <div id="phoneHomeHeader" class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="phoneEventTitle" class="truncate text-sm font-extrabold tracking-tight text-amber-600">A &amp; S WEDDING</div>
+                <p id="phoneEventSubtitle" class="truncate text-[10px] text-stone-500">Forever Begins Today</p>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openQrModal()" title="View Event QR" class="flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 shadow-sm hover:bg-stone-50 active:scale-95">
+                  <svg class="h-3.5 w-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                  </svg>
+                </button>
+                <button onclick="openHomeMenuDrawer()" aria-label="Open Home Menu" class="flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-800 shadow-sm hover:bg-amber-50 active:scale-95">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- MEDIA HEADER -->
+            <div id="phoneMediaHeader" class="hidden items-center justify-between gap-2">
+              <button onclick="goBackGuestHome()" aria-label="Back to Home" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-800 shadow-sm hover:bg-stone-100 active:scale-95">
+                <span class="text-sm font-bold">←</span>
+              </button>
+              <div class="text-center min-w-0">
+                <div id="mediaHeaderTitle" class="truncate text-xs font-extrabold tracking-tight text-stone-900">A &amp; S WEDDING</div>
+                <div id="mediaHeaderSubtitle" class="truncate text-[9px] text-stone-500">Browse all memories</div>
+              </div>
+              <button onclick="openDecorDrawer()" aria-label="Open Decoration Albums Menu" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-pink-200 bg-pink-50 text-pink-700 shadow-sm hover:bg-pink-100 active:scale-95">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- SUB-SECTION HEADER -->
+            <div id="phoneSubHeader" class="hidden items-center justify-between gap-2">
+              <button onclick="goBackGuestHome()" class="inline-flex items-center gap-1 rounded-xl bg-stone-900 px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm hover:bg-stone-800 active:scale-95">
+                <span>←</span>
+                <span>Back</span>
+              </button>
+              <div class="text-center min-w-0">
+                <div id="phoneSubTitle" class="truncate text-xs font-extrabold text-stone-900">Section</div>
+                <div id="phoneSubSubtitle" class="truncate text-[9px] text-stone-500">A &amp; S Wedding</div>
+              </div>
+              <button onclick="openHomeMenuDrawer()" aria-label="Open Menu" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-800 shadow-sm hover:bg-amber-50">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- DRAWER A: HOME PAGE SIDE MENU -->
+          <div id="homeMenuDrawerOverlay" class="hidden absolute inset-0 z-30 bg-black/45 backdrop-blur-[2px]">
+            <div class="drawer-slide-in ml-auto flex h-full w-[82%] flex-col justify-between bg-[#FAF7F2] p-4 shadow-2xl border-l border-stone-200">
+              <div>
+                <div class="flex items-start justify-between border-b border-stone-200/80 pb-3">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-base font-extrabold text-stone-900">
+                      <span class="text-amber-500">✨</span>
+                      <span>Menu</span>
+                    </div>
+                    <div class="text-[10px] text-stone-500">Premium Wedding Experience</div>
+                  </div>
+                  <button onclick="closeAllDrawers()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-stone-200 text-xs font-bold text-stone-600 shadow-sm hover:bg-stone-100">✕</button>
+                </div>
+
+                <div class="mt-3.5 space-y-2.5 max-h-[395px] overflow-y-auto no-scrollbar">
+                  <button onclick="navigateFromHomeDrawer('invite')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-stone-200/80 p-3 text-left shadow-sm hover:border-amber-400">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100/80 text-sm text-amber-700">✉️</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Premium Invitation</div>
+                        <div class="text-[10px] text-stone-500">View Invitation</div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-stone-400">›</span>
+                  </button>
+
+                  <button onclick="navigateFromHomeDrawer('family')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-stone-200/80 p-3 text-left shadow-sm hover:border-amber-400">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100/80 text-sm text-amber-700">👥</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Family</div>
+                        <div class="text-[10px] text-stone-500">Bride &amp; Groom Family</div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-stone-400">›</span>
+                  </button>
+
+                  <button onclick="navigateFromHomeDrawer('wishes')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-stone-200/80 p-3 text-left shadow-sm hover:border-amber-400">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100/80 text-sm text-amber-700">📖</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Guest Book</div>
+                        <div class="text-[10px] text-stone-500">Leave Your Wishes</div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-stone-400">›</span>
+                  </button>
+
+                  <button onclick="navigateFromHomeDrawer('feast')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-stone-200/80 p-3 text-left shadow-sm hover:border-amber-400">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100/80 text-sm text-amber-700">🍽️</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Food Menu</div>
+                        <div class="text-[10px] text-stone-500">Today's Special</div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-stone-400">›</span>
+                  </button>
+
+                  <button onclick="navigateFromHomeDrawer('settings')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-stone-200/80 p-3 text-left shadow-sm hover:border-amber-400">
+                    <div class="flex items-center gap-3">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100/80 text-sm text-amber-700">⚙️</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Settings</div>
+                        <div class="text-[10px] text-stone-500">Application Preferences</div>
+                      </div>
+                    </div>
+                    <span class="text-sm text-stone-400">›</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="border-t border-stone-200 pt-2 text-center text-[9px] font-semibold text-stone-400">
+                Powered by <span class="text-stone-700 font-bold">SakiiEvent</span> • EventQR Live
+              </div>
+            </div>
+          </div>
+
+          <!-- DRAWER B: DECORATION MENU -->
+          <div id="decorMenuDrawerOverlay" class="hidden absolute inset-0 z-30 bg-black/45 backdrop-blur-[2px]">
+            <div class="drawer-slide-in ml-auto flex h-full w-[82%] flex-col justify-between bg-[#FAF7F2] p-4 shadow-2xl border-l border-pink-200">
+              <div>
+                <div class="flex items-start justify-between border-b border-pink-200/70 pb-3">
+                  <div>
+                    <div class="flex items-center gap-1.5 text-base font-extrabold text-stone-900">
+                      <span class="text-pink-500">✨</span>
+                      <span>Decoration</span>
+                    </div>
+                    <div class="text-[10px] text-stone-500">Premium Decoration Albums</div>
+                  </div>
+                  <button onclick="closeAllDrawers()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-stone-200 text-xs font-bold text-stone-600 shadow-sm hover:bg-stone-100">✕</button>
+                </div>
+
+                <div class="mt-3 space-y-2 max-h-[395px] overflow-y-auto no-scrollbar pr-0.5">
+                  <button onclick="selectDecorAlbumFromDrawer('Wedding Stage')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">💍</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Wedding Stage</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+
+                  <button onclick="selectDecorAlbumFromDrawer('Floral Decoration')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">🌸</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Floral Decoration</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+
+                  <button onclick="selectDecorAlbumFromDrawer('Lighting')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">💡</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Lighting</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+
+                  <button onclick="selectDecorAlbumFromDrawer('Entrance')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">🚪</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Entrance</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+
+                  <button onclick="selectDecorAlbumFromDrawer('Dining')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">🍽️</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Dining</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+
+                  <button onclick="selectDecorAlbumFromDrawer('Selfie Booth')" class="flex w-full items-center justify-between rounded-2xl bg-white border border-pink-100 p-2.5 text-left shadow-sm hover:border-pink-400">
+                    <div class="flex items-center gap-2.5">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 text-white text-sm">📸</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-stone-900">Selfie Booth</div>
+                        <div class="text-[10px] text-stone-500">Photos &amp; Videos</div>
+                      </div>
+                    </div>
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-pink-50 text-xs font-bold text-pink-500">›</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="border-t border-stone-200 pt-2 text-center text-[9px] font-semibold text-stone-400">
+                Tap any album to filter • <span class="text-pink-600 font-bold">SakiiEvent</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIGHTBOX VIEWER OVERLAY INSIDE PHONE -->
+          <div id="guestLightboxOverlay" class="hidden absolute inset-0 z-20 flex-col justify-between bg-stone-950 text-white p-4">
+            <div class="flex items-center justify-between">
+              <button onclick="closeGuestLightbox()" class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md hover:bg-white/25">
+                <span>←</span>
+                <span>Back</span>
+              </button>
+              <span id="lightboxBadge" class="rounded-full bg-amber-500/20 border border-amber-400/40 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">Wedding</span>
+            </div>
+
+            <div id="lightboxVisual" class="my-auto flex h-64 flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-amber-600 via-rose-600 to-purple-800 p-6 text-center shadow-2xl">
+              <div id="lightboxEmoji" class="text-5xl mb-3">👑</div>
+              <h4 id="lightboxTitle" class="font-serif text-xl font-bold text-white">Royal Couple Entry</h4>
+              <p id="lightboxDesc" class="mt-1 text-xs text-white/85">Auto-Compressed HD Original • Zero Lag Stream</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 rounded-2xl bg-white/10 p-3 backdrop-blur-md">
+              <button onclick="toggleLightboxLike()" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-white/10 py-2 text-xs font-bold hover:bg-white/20">
+                <span>❤️</span>
+                <span id="lightboxLikesCount">890</span>
+              </button>
+              <button onclick="downloadFromLightbox()" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 py-2 text-xs font-extrabold text-obsidian hover:bg-amber-300">
+                <span>⬇️ HD Save</span>
+                <span id="lightboxDownloadsCount">(190)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- DYNAMIC SCROLLABLE SCREEN CONTENT -->
+          <div id="phoneScreenBody" class="h-[475px] overflow-y-auto no-scrollbar px-3.5 py-3 space-y-3 bg-[#FAF7F2]">
+            
+            <!-- GUEST HOME SCREEN -->
+            <div id="guest-tab-home" class="space-y-3.5">
+              <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stone-900 via-amber-950/90 to-stone-900 p-4 text-white shadow-md">
+                <div class="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white animate-pulse"></span> LIVE EVENT
+                </div>
+                <h3 id="phoneHeroHeading" class="mt-2 font-serif text-2xl font-bold tracking-tight">A &amp; S Wedding</h3>
+                <p id="phoneVenueLine" class="mt-0.5 text-[11px] text-stone-300">📍 Jaipur Palace</p>
+
+                <div class="mt-3 flex items-center gap-2">
+                  <button onclick="openMediaBrowser('videos')" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-[11px] font-extrabold text-stone-900 shadow hover:bg-stone-100">
+                    <span>▶</span>
+                    <span>Watch Highlights</span>
+                  </button>
+                  <button onclick="switchGuestTab('invite')" class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 border border-white/15 px-3.5 py-2 text-[11px] font-bold text-white backdrop-blur-sm hover:bg-white/25">
+                    <span>♡</span>
+                    <span>Our Story</span>
+                  </button>
+                </div>
+
+                <div id="phoneCeremonyGlowBox" class="mt-3.5 flex items-center justify-between rounded-2xl bg-black/55 px-3.5 py-2.5 backdrop-blur-md border border-white/10">
+                  <div>
+                    <div class="text-[9px] font-bold uppercase tracking-wider text-amber-400">CEREMONY</div>
+                    <div id="phoneCeremonyName" class="text-xs font-extrabold text-white">Wedding Reception</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[9px] text-stone-300">Starts In</div>
+                    <div id="liveCountdown" class="font-mono text-xs font-extrabold text-white">02 : 14 : 36</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gallery Section -->
+              <div>
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="text-xs">📸</span>
+                  <span class="text-xs font-extrabold text-stone-900">Gallery</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="openMediaBrowser('photos')" class="text-left rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 to-orange-50/80 p-3 shadow-sm hover:shadow transition">
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-amber-600 shadow-sm text-base">📷</span>
+                      <span class="text-xs font-bold text-stone-400">→</span>
+                    </div>
+                    <div class="mt-2.5 text-xs font-extrabold text-stone-900">Photos</div>
+                    <div class="text-[10px] text-stone-500"><span id="livePhotoCount">245</span> Images</div>
+                    <div class="mt-2 flex items-center justify-between">
+                      <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-700 leading-tight">Updated<br/>Today</span>
+                      <span class="text-[10px] font-extrabold text-amber-600">Explore</span>
+                    </div>
+                  </button>
+
+                  <button onclick="openMediaBrowser('videos')" class="text-left rounded-2xl border border-purple-200/80 bg-gradient-to-br from-purple-50/90 to-indigo-50/80 p-3 shadow-sm hover:shadow transition">
+                    <div class="flex items-center justify-between">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-purple-600 shadow-sm text-base">🎥</span>
+                      <span class="text-xs font-bold text-stone-400">→</span>
+                    </div>
+                    <div class="mt-2.5 text-xs font-extrabold text-stone-900">Videos</div>
+                    <div class="text-[10px] text-stone-500"><span id="liveVideoCount">32</span> Videos</div>
+                    <div class="mt-2 flex items-center justify-between">
+                      <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-700 leading-tight">Updated<br/>Today</span>
+                      <span class="text-[10px] font-extrabold text-purple-600">Explore</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Trending Banner Card -->
+              <div>
+                <div class="flex items-center gap-1.5 mb-2">
+                  <span class="text-xs">🔥</span>
+                  <span class="text-xs font-extrabold text-stone-900">Trending</span>
+                </div>
+                <div onclick="openMediaBrowser('photos', 'Wedding')" class="cursor-pointer rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-50/80 via-white to-purple-50/60 p-3 shadow-sm">
+                  <div class="flex items-center gap-1.5 text-xs font-extrabold text-stone-900">
+                    <span>❤️</span>
+                    <span>Most Loved Moments</span>
+                  </div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">Wedding Highlights</div>
+                </div>
+              </div>
+
+              <!-- Trending Cards + Albums Grid -->
+              <div class="pt-1 space-y-3.5">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs">🔥</span>
+                      <span class="text-xs font-extrabold text-stone-900">Trending</span>
+                    </div>
+                    <button onclick="openMediaBrowser('photos')" class="text-[10px] font-bold text-amber-600">View All</button>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div onclick="openMediaBrowser('photos', 'Wedding')" class="cursor-pointer rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 p-3.5 text-white shadow-sm">
+                      <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-sm">♡</div>
+                      <div class="mt-2.5 text-xs font-extrabold">Most Loved</div>
+                      <div class="text-[10px] text-white/85">Wedding Highlights</div>
+                      <div class="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold">
+                        <span>Explore</span><span>→</span>
+                      </div>
+                    </div>
+
+                    <div onclick="openMediaBrowser('photos', 'Haldi')" class="cursor-pointer rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 p-3.5 text-white shadow-sm">
+                      <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-sm">🔥</div>
+                      <div class="mt-2.5 text-xs font-extrabold">Most Viewed</div>
+                      <div class="text-[10px] text-white/85">Haldi Moments</div>
+                      <div class="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold">
+                        <span>Explore</span><span>→</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Albums Section -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs">🎴</span>
+                      <span class="text-xs font-extrabold text-stone-900">Albums</span>
+                    </div>
+                    <button onclick="openMediaBrowser('photos')" class="text-[10px] font-bold text-amber-600">View All</button>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="openMediaBrowser('photos', 'Wedding')" class="text-left rounded-2xl border border-stone-200/80 bg-white p-3 shadow-sm hover:border-amber-400">
+                      <div class="flex items-center justify-between">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600 text-sm">🖼️</span>
+                        <span class="text-xs text-stone-400">→</span>
+                      </div>
+                      <div class="mt-2 text-xs font-extrabold text-stone-900">Wedding</div>
+                      <div class="text-[10px] text-stone-500">120 Photos</div>
+                    </button>
+
+                    <button onclick="openMediaBrowser('photos', 'Haldi')" class="text-left rounded-2xl border border-stone-200/80 bg-white p-3 shadow-sm hover:border-amber-400">
+                      <div class="flex items-center justify-between">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600 text-sm">🖼️</span>
+                        <span class="text-xs text-stone-400">→</span>
+                      </div>
+                      <div class="mt-2 text-xs font-extrabold text-stone-900">Haldi</div>
+                      <div class="text-[10px] text-stone-500">85 Photos</div>
+                    </button>
+
+                    <button onclick="openMediaBrowser('photos', 'Reception')" class="text-left rounded-2xl border border-stone-200/80 bg-white p-3 shadow-sm hover:border-amber-400">
+                      <div class="flex items-center justify-between">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/70 text-amber-600 text-sm">🖼️</span>
+                        <span class="text-xs text-stone-400">→</span>
+                      </div>
+                      <div class="mt-2 text-xs font-extrabold text-stone-900">Reception</div>
+                      <div class="text-[10px] text-stone-500">210 Photos</div>
+                    </button>
+
+                    <button onclick="openDecorDrawer()" class="text-left rounded-2xl border border-pink-200/80 bg-pink-50/50 p-3 shadow-sm hover:border-pink-400">
+                      <div class="flex items-center justify-between">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-pink-100 text-pink-600 text-sm">✨</span>
+                        <span class="text-xs text-pink-400">→</span>
+                      </div>
+                      <div class="mt-2 text-xs font-extrabold text-stone-900">Decoration</div>
+                      <div class="text-[10px] text-pink-600 font-semibold">6 Decor Albums</div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- UNIFIED PHOTOS & VIDEOS MEDIA BROWSER -->
+            <div id="guest-tab-media" class="hidden space-y-2.5">
+              <div class="relative">
+                <span class="absolute left-3 top-2 text-xs text-stone-400">🔍</span>
+                <input id="mediaSearchInput" oninput="renderUnifiedMedia()" type="text" placeholder="Search photos, albums..." class="w-full rounded-xl border border-stone-200 bg-white pl-8 pr-3 py-1.5 text-[11px] text-stone-800 placeholder-stone-400 focus:border-amber-500 focus:outline-none" />
+              </div>
+
+              <div id="mediaAlbumPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button data-album="All" onclick="setMediaAlbumFilter('All')" class="media-pill shrink-0 rounded-full bg-amber-500 px-3 py-1 text-[10px] font-bold text-white">All 37</button>
+                <button data-album="Wedding" onclick="setMediaAlbumFilter('Wedding')" class="media-pill shrink-0 rounded-full bg-white border border-stone-200 px-2.5 py-1 text-[10px] font-semibold text-stone-700">Wedding 10</button>
+                <button data-album="Haldi" onclick="setMediaAlbumFilter('Haldi')" class="media-pill shrink-0 rounded-full bg-white border border-stone-200 px-2.5 py-1 text-[10px] font-semibold text-stone-700">Haldi 10</button>
+                <button data-album="Reception" onclick="setMediaAlbumFilter('Reception')" class="media-pill shrink-0 rounded-full bg-white border border-stone-200 px-2.5 py-1 text-[10px] font-semibold text-stone-700">Reception 10</button>
+                <button data-album="Decoration" onclick="setMediaAlbumFilter('Decoration')" class="media-pill shrink-0 rounded-full bg-white border border-pink-200 px-2.5 py-1 text-[10px] font-semibold text-pink-700">Decor 7</button>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <button id="favoritesFilterBtn" onclick="toggleFavoritesFilter()" class="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-white px-3 py-1 text-[10px] font-bold text-stone-700 shadow-2xs">
+                  <span class="text-rose-500">♡</span>
+                  <span>Favorites</span>
+                </button>
+                <button id="selectModeBtn" onclick="toggleSelectMode()" class="rounded-full bg-stone-200/80 px-3 py-1 text-[10px] font-bold text-stone-700 hover:bg-stone-300/80">
+                  Select
+                </button>
+              </div>
+
+              <div id="activeMediaContextBar" class="hidden items-center justify-between rounded-xl bg-pink-50 border border-pink-200 px-2.5 py-1.5 text-[10px]">
+                <span id="activeMediaContextText" class="font-bold text-pink-800">Showing: All</span>
+                <button onclick="clearMediaContext()" class="font-bold text-pink-600 underline">Reset</button>
+              </div>
+
+              <div id="unifiedMediaGrid" class="grid grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- INVITATION VIEW -->
+            <div id="guest-tab-invite" class="hidden space-y-3">
+              <div class="rounded-3xl border border-amber-200 bg-gradient-to-b from-amber-50 via-white to-rose-50 p-5 text-center shadow-sm">
+                <div class="inline-block rounded-full bg-amber-500/15 px-3 py-1 text-[9px] font-extrabold uppercase tracking-[0.2em] text-amber-800">
+                  Official Invitation
+                </div>
+                <div class="mt-3 font-serif text-3xl font-bold text-stone-900">A &amp; S</div>
+                <div class="mt-1 text-xs font-bold text-rose-600">Together Forever</div>
+                <p class="mt-3 text-[11px] leading-relaxed text-stone-600">
+                  Together with our families, we cordially invite you to celebrate our wedding ceremony, dinner feast &amp; joyous moments.
+                </p>
+                <div class="mt-4 space-y-2 text-left text-[11px]">
+                  <div class="rounded-xl bg-stone-100 p-2.5">
+                    <div class="text-[9px] text-stone-500">Date &amp; Time</div>
+                    <div class="font-bold text-stone-900">December 1, 2026 • 06:00 PM</div>
+                  </div>
+                  <div class="rounded-xl bg-stone-100 p-2.5">
+                    <div class="text-[9px] text-stone-500">Venue</div>
+                    <div class="font-bold text-stone-900">Jaipur Palace</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAMILY VIEW -->
+            <div id="guest-tab-family" class="hidden space-y-2.5">
+              <div class="rounded-2xl bg-white border border-stone-200 p-3">
+                <div class="text-xs font-extrabold text-stone-900">Bride &amp; Groom Family</div>
+                <div class="text-[10px] text-stone-500">The Family Of A &amp; S</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-3">
+                <div class="text-xs font-extrabold text-stone-900">Mr. Rajesh Sharma</div>
+                <div class="text-[10px] text-stone-500">Bride's Father</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-3">
+                <div class="text-xs font-extrabold text-stone-900">Mrs. Sunita Sharma</div>
+                <div class="text-[10px] text-stone-500">Bride's Mother</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-3">
+                <div class="text-xs font-extrabold text-stone-900">Mrs. Nazma Khan</div>
+                <div class="text-[10px] text-stone-500">Groom's Mother</div>
+              </div>
+            </div>
+
+            <!-- FOOD MENU VIEW -->
+            <div id="guest-tab-feast" class="hidden space-y-2.5">
+              <div class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 p-3 text-white shadow-sm">
+                <div class="text-[10px] font-bold uppercase tracking-wider">Food Menu</div>
+                <div class="text-sm font-extrabold">Today's Special Feast</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-700">● VEG SPECIAL</span>
+                <div class="mt-1 text-xs font-extrabold text-stone-900">Special Handcrafted Appetizer</div>
+                <p class="text-[10px] text-stone-500">Delicious handcrafted starter with signature saffron &amp; mint sauce.</p>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+                <span class="rounded-full bg-sky-100 px-2 py-0.5 text-[9px] font-bold text-sky-700">● DRINK</span>
+                <div class="mt-1 text-xs font-extrabold text-stone-900">Refreshing Tropical Mocktail</div>
+                <p class="text-[10px] text-stone-500">Chilled tropical beverage infused with fresh citrus &amp; garden mint.</p>
+              </div>
+            </div>
+
+            <!-- GUEST BOOK WISHES VIEW -->
+            <div id="guest-tab-wishes" class="hidden space-y-2.5">
+              <div class="rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 p-3 text-white">
+                <div class="text-[10px] font-bold uppercase tracking-wider">Guest Book</div>
+                <div class="text-xs font-extrabold">Leave Your Wishes</div>
+              </div>
+              <div class="rounded-2xl border border-stone-200 bg-white p-2.5 shadow-sm space-y-2">
+                <input id="testGuestName" type="text" placeholder="Your Name" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] text-stone-900 focus:border-amber-500 focus:outline-none" />
+                <div class="flex gap-1.5">
+                  <input id="testGuestMsg" type="text" placeholder="Write a blessing..." class="flex-1 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-[11px] text-stone-900 focus:border-amber-500 focus:outline-none" />
+                  <button onclick="addTestGuestWish()" class="rounded-xl bg-rose-600 px-3 py-1.5 text-[10px] font-bold text-white hover:bg-rose-700">Post</button>
+                </div>
+              </div>
+              <div id="guestWishesFeed" class="space-y-2">
+                <div class="rounded-2xl border border-stone-200 bg-white p-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-stone-900">Aarav Sharma ✓</span>
+                    <span class="text-[9px] text-stone-400">Jaipur</span>
+                  </div>
+                  <p class="mt-1 text-[10px] text-stone-600">May your married life always be filled with love and happiness! ❤️</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SETTINGS VIEW -->
+            <div id="guest-tab-settings" class="hidden space-y-2.5">
+              <div class="rounded-2xl bg-white border border-stone-200 p-3">
+                <div class="text-xs font-extrabold text-stone-900">Application Preferences</div>
+                <div class="text-[10px] text-stone-500">Guest Viewer Settings</div>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-3">
+                <div>
+                  <div class="text-xs font-bold text-stone-900">Auto-Compressed HD Mode</div>
+                  <div class="text-[10px] text-stone-500">Fast loading on mobile data</div>
+                </div>
+                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">ON</span>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-3">
+                <div>
+                  <div class="text-xs font-bold text-stone-900">Zero-Refresh Live Sync</div>
+                  <div class="text-[10px] text-stone-500">Real-time updates from SakiiEvent</div>
+                </div>
+                <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">ACTIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom App Navigation Bar -->
+          <div class="grid grid-cols-4 border-t border-stone-200 bg-white px-1 py-2 text-center">
+            <button onclick="switchGuestTab('home')" id="nav-btn-home" class="guest-nav-btn flex flex-col items-center gap-0.5 text-rose-500 font-bold">
+              <span class="text-sm">🏠</span>
+              <span class="text-[9px]">Home</span>
+            </button>
+            <button onclick="openMediaBrowser('photos')" id="nav-btn-gallery" class="guest-nav-btn flex flex-col items-center gap-0.5 text-stone-500 font-medium">
+              <span class="text-sm">🖼️</span>
+              <span class="text-[9px]">Gallery</span>
+            </button>
+            <button onclick="openMediaBrowser('videos')" id="nav-btn-videos" class="guest-nav-btn flex flex-col items-center gap-0.5 text-stone-500 font-medium">
+              <span class="text-sm">🎥</span>
+              <span class="text-[9px]">Videos</span>
+            </button>
+            <button onclick="switchGuestTab('invite')" id="nav-btn-invite" class="guest-nav-btn flex flex-col items-center gap-0.5 text-stone-500 font-medium">
+              <span class="text-sm">✉️</span>
+              <span class="text-[9px]">Invite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. REAL APP SCREENSHOTS & COMPLETE FEATURE SHOWCASE (11 SCREENS IN 4 CATEGORIES) -->
+  <section id="real-app-screens" class="relative z-10 border-t border-white/10 bg-[#0B0E16] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl text-left">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300">
+            <span>📱 Live App Walkthrough • 11 Real Screens</span>
+          </div>
+          <h2 class="mt-2.5 text-2xl sm:text-4xl font-extrabold text-white">
+            Har Ek Feature Asli Roop Me Dekhein
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            QR scan karne ke baad guests ko aapke event ka har screen kaisa dikhega—Home, Side Menu, Invitation, Family, Photo Gallery, Decoration Albums, Cinematic Films, Food Feast aur Guest Book. Kisi bhi screen par tap karke full preview dekhein.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills (Exact 4 Categories Requested) -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterAppScreens('all', this)" class="screen-filter-btn rounded-full bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-obsidian transition">
+            All (11)
+          </button>
+          <button onclick="filterAppScreens('home-menu', this)" class="screen-filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+            Home &amp; Menu (4)
+          </button>
+          <button onclick="filterAppScreens('invite-family', this)" class="screen-filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+            Invite &amp; Family (2)
+          </button>
+          <button onclick="filterAppScreens('photo-decor-cinematic', this)" class="screen-filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+            Photo, Decor &amp; Cinematic (3)
+          </button>
+          <button onclick="filterAppScreens('feast-wishes', this)" class="screen-filter-btn rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+            Feast &amp; Wishes (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- 11 Real App Screenshots Grid -->
+      <div id="realScreensGrid" class="mt-8 sm:mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. A-TO-Z VISUAL ARCHITECTURE (4-STEP WORKFLOW) -->
+  <section id="how-it-works" class="relative z-10 border-t border-white/10 bg-charcoal/50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Complete End-to-End Architecture</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">How SakiiEvent's EventQR Live Works A to Z</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-300">
+          Zero confusion for clients or guests. Every setting in the Studio Admin Portal syncs instantly to guest phones and compiles into a Post-Event Report.
+        </p>
+      </div>
+
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-500/15 font-extrabold text-amber-400">01</span>
+            <span class="rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-slate-400">Studio Admin</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Event Master Control</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Configure event headings, hero loop video/slideshow, digital invite card, decoration albums, schedule timeline, food feast, DJ tracks &amp; VIP family profiles.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/15 font-extrabold text-emerald-400">02</span>
+            <span class="rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-slate-400">Media Engine</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Upload Router &amp; Live Push</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Route photos &amp; videos straight into Categories or Decoration Albums. Auto-compressed on canvas for crisp quality and pushed live with zero page refresh.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-500/15 font-extrabold text-sky-400">03</span>
+            <span class="rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-slate-400">Guest Experience</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Scan QR &amp; Explore Live</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Guests scan entrance or table QR codes—no app needed. They browse photos, decoration zones, schedule, food menu, save HD media, and post blessings.
+          </p>
+        </div>
+
+        <div class="glass-gold rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-400 font-extrabold text-obsidian">04</span>
+            <span class="rounded-full bg-amber-500/20 px-2.5 py-1 text-[10px] font-bold text-amber-300">Post-Event Asset</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Complete Memory Report</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-200">
+            After the event ends, the client receives a complete wrap-up report: total uploads, HD downloads, guest wishes, top moments &amp; engagement stats forever preserved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE "ADMIN STUDIO -> LIVE GUEST SCREEN" SPLIT SIMULATOR -->
+  <section id="studio-simulator" class="relative z-10 mx-auto max-w-7xl px-3.5 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">Live Backend-to-Frontend Demonstration</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Test Studio Admin → Guest Screen Sync</h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-300">
+        Edit any event setting or push a new photo batch below, then tap <strong class="text-amber-400">"⚡ Push to Live Viewer"</strong> to watch the guest screen update in real time.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+      
+      <div class="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0E121B] p-4 sm:p-7 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400 font-bold">⚡</div>
+            <div>
+              <div class="text-sm font-extrabold text-white">SakiiEvent <span class="text-rose-400">Studio Client Portal</span></div>
+              <div class="text-[11px] text-slate-400">Event Master Control &amp; Media Publishing Suite</div>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Viewer Engine: Active
+          </span>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">1. Event Headings &amp; Stage Glow Box</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Event Title</label>
+                <input id="simEventTitleInput" type="text" value="A & S Royal Wedding" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Ceremony / Stage Glow Box</label>
+                <input id="simStageInput" type="text" value="Grand Sangeet & Reception Night" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Upload Router &amp; Auto-Compressor</div>
+              <span class="text-[10px] text-slate-400">Auto-compressed • Zero lag</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Destination (Category / Decor)</label>
+                <select id="simDestinationSelect" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none">
+                  <option value="Ceremony">[CATEGORY] → Ceremony</option>
+                  <option value="Main Stage">[DECORATION] → Main Stage</option>
+                  <option value="Entrance Gate">[DECORATION] → Entrance Gate</option>
+                  <option value="Floral Decor">[DECORATION] → Floral Decor</option>
+                  <option value="Lighting Setup">[DECORATION] → Lighting Setup</option>
+                  <option value="VIP Lounge">[DECORATION] → VIP Lounge</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Simulate New Media Batch</label>
+                <select id="simBatchCount" class="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none">
+                  <option value="12">+12 Compressed HD Photos</option>
+                  <option value="25">+25 Candid Stage Shots</option>
+                  <option value="40">+40 Couple Entry Highlights</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <div id="syncStatusMessage" class="text-xs text-slate-400">
+              Ready to push updates to all connected guest QR screens.
+            </div>
+            <button onclick="triggerLiveStudioPush()" class="gold-btn inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm shadow-lg">
+              <span>⚡ Push to Live Viewer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-amber-500/30 bg-gradient-to-b from-amber-500/10 via-carddark to-obsidian p-5 sm:p-6 shadow-2xl">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-400">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span> LIVE GUEST RECEIVER
+            </span>
+            <span class="text-[11px] font-mono text-amber-300">Synced • 0ms lag</span>
+          </div>
+
+          <h3 class="mt-4 text-lg font-extrabold text-white">Real-Time Guest Output Feed</h3>
+          <p class="mt-1 text-xs text-slate-400">Updates published in Studio appear instantly on every guest's phone without refreshing.</p>
+
+          <div id="liveSyncOutputCard" class="mt-4 rounded-2xl border border-white/15 bg-obsidian/90 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-amber-400">Active Event Banner</div>
+                <div id="syncedBannerTitle" class="text-base font-extrabold text-white">A &amp; S Royal Wedding</div>
+              </div>
+              <span class="rounded-lg bg-rose-500/20 px-2 py-1 text-[10px] font-bold text-rose-400">LIVE</span>
+            </div>
+
+            <div class="rounded-xl bg-white/5 p-3">
+              <div class="text-[10px] text-slate-400">Stage / Glow Box Broadcast</div>
+              <div id="syncedStageText" class="text-xs font-bold text-amber-300 mt-0.5">Grand Sangeet &amp; Reception Night</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-white/5 p-3">
+                <div class="text-[10px] text-slate-400">Routed Destination</div>
+                <div id="syncedDestinationText" class="text-xs font-bold text-emerald-400 mt-0.5">Ceremony</div>
+              </div>
+              <div class="rounded-xl bg-white/5 p-3">
+                <div class="text-[10px] text-slate-400">Total Live Photos</div>
+                <div id="syncedPhotoTotalText" class="text-xs font-extrabold text-white mt-0.5">245 HD Photos</div>
+              </div>
+            </div>
+
+            <div id="pushToastBanner" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300">
+              ✅ Zero-refresh push delivered! Guest phones updated automatically.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 border-t border-white/10 pt-3.5 flex items-center justify-between text-xs text-slate-400">
+          <span>Syncs directly with Phone Demo ↑</span>
+          <a href="#guest-demo" class="font-bold text-amber-400 hover:underline">Open Phone →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. POST-EVENT CLIENT MEMORY & ANALYTICS REPORT SHOWCASE -->
+  <section id="post-event-report" class="relative z-10 border-t border-white/10 bg-gradient-to-b from-charcoal/80 to-obsidian py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300">
+            <span>📊 SakiiEvent Post-Event Wrap-Up</span>
+          </div>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-white">
+            Post-Event <span class="gold-gradient-text">Complete Memory &amp; Engagement Report</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            After the celebration ends, your client receives a full wrap-up report documenting everything: total photos &amp; videos uploaded, guest HD downloads, comments &amp; blessings, and top moments—so every memory stays alive forever.
+          </p>
+        </div>
+
+        <button onclick="openReportModal()" class="gold-btn shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm">
+          <span>📄 Preview Full Client Report</span>
+        </button>
+      </div>
+
+      <div class="mt-8 sm:mt-10 rounded-3xl border border-amber-500/25 bg-[#0D111A] p-4 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-amber-400">SakiiEvent Official Post-Event Wrap-Up</div>
+            <h3 class="mt-1 font-serif text-xl sm:text-3xl font-bold text-white">A &amp; S Royal Wedding — Jaipur Palace</h3>
+            <p class="text-xs text-slate-400 mt-1">Event Date: December 1, 2026 • Status: Completed &amp; Archived</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2">
+            <div class="text-[10px] font-bold uppercase text-emerald-400">Guest Engagement</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">98.4% Active</div>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Photos Uploaded</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-white">1,480</div>
+            <div class="mt-1 text-[10px] font-semibold text-emerald-400">100% HD Saved</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Videos Published</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-white">94</div>
+            <div class="mt-1 text-[10px] font-semibold text-purple-400">Reels &amp; Films</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Guest Downloads</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-amber-400">4,620</div>
+            <div class="mt-1 text-[10px] font-semibold text-amber-300">Saved to Phones</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Comments &amp; Wishes</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-rose-400">312</div>
+            <div class="mt-1 text-[10px] font-semibold text-rose-300">Guestbook Vault</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Likes &amp; Loves</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-pink-400">6,890</div>
+            <div class="mt-1 text-[10px] font-semibold text-slate-300">All Albums</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4">
+            <div class="text-[11px] text-slate-400">Unique QR Scans</div>
+            <div class="mt-1 text-xl sm:text-2xl font-extrabold text-sky-400">840</div>
+            <div class="mt-1 text-[10px] font-semibold text-sky-300">0 App Installs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SAKIIEVENT EVENT EXPERIENCE & BOOKING VALUE SECTION -->
+  <section id="packages" class="relative z-10 mx-auto max-w-5xl px-3.5 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Tailored Per Event</span>
+      <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">Complete EventQR Live Experience</h2>
+      <p class="mt-2.5 text-sm sm:text-base text-slate-300">
+        Every event with <strong class="text-white">SakiiEvent</strong> includes full Studio Admin setup, live guest QR access, decoration albums, and the complete post-event memory report.
+      </p>
+    </div>
+
+    <div class="mt-10 glass-gold rounded-3xl p-6 sm:p-10 shadow-2xl shadow-amber-500/10 relative">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-white/10 pb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-obsidian">
+            SakiiEvent Signature Suite
+          </span>
+          <h3 class="mt-3 text-2xl sm:text-3xl font-extrabold text-white">EventQR Live — End-to-End Event Hub</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-300">Weddings, Receptions, Sangeet, Engagements, Birthdays, Corporate Galas &amp; Studios</p>
+        </div>
+        <div class="md:text-right">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">Event Booking</div>
+          <div class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">Custom Event Quote</div>
+          <div class="mt-1 text-[11px] text-emerald-400 font-semibold">Fast activation • Dedicated SakiiEvent support</div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-200">
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Full Studio Client Portal Access</strong> (Live Event Customizer &amp; Media Router)</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Zero-Refresh Live Push</strong> for Auto-Compressed HD Photos &amp; Videos</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Albums &amp; Decoration Drawer</strong> (Wedding Stage, Floral, Lighting, Entrance, Dining, Selfie Booth)</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Digital Invitation Card, Countdown, Schedule, Food Menu &amp; DJ Music</strong></span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Family &amp; VIP Profiles + Live Guest Book Blessings</strong></span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-amber-400 font-bold">✓</span>
+          <span><strong>Complete Post-Event Memory &amp; Engagement Report</strong> (Uploads, Downloads &amp; Wishes)</span>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+        <div class="text-xs text-slate-300">
+          Connect directly with <strong class="text-white">SakiiEvent</strong> on <a href="tel:+918101637161" class="text-amber-400 font-bold underline">8101637161</a> or <a href="mailto:wasimkhan300399@gmail.com" class="text-amber-400 font-bold underline">wasimkhan300399@gmail.com</a>.
+        </div>
+        <a href="#book-now" class="gold-btn inline-flex items-center justify-center gap-2 rounded-2xl px-7 py-3.5 text-sm sm:text-base shadow-lg">
+          <span>Book Your Event</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. INSTANT BOOKING SECTION -->
+  <section id="book-now" class="relative z-10 border-t border-white/10 bg-charcoal/60 py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-3.5 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-amber-500/30 bg-[#0D111A] p-5 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300">
+              🏛️ SakiiEvent Official Booking
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Book Your Event with <span class="gold-gradient-text">SakiiEvent</span>
+            </h2>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Fill in your event details—your booking request goes directly to <strong class="text-white">SakiiEvent</strong> on WhatsApp (<strong class="text-amber-300">8101637161</strong>) or Email (<strong class="text-amber-300">wasimkhan300399@gmail.com</strong>) for instant setup.
+            </p>
+
+            <div class="space-y-2.5 pt-1">
+              <a href="https://wa.me/918101637161?text=Hi%20SakiiEvent%2C%20I%20want%20to%20book%20EventQR%20Live%20for%20my%20upcoming%20event." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 hover:bg-emerald-500/20 transition">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-obsidian font-extrabold text-sm">💬</span>
+                  <div>
+                    <div class="text-[11px] font-bold uppercase text-emerald-400">Direct WhatsApp / Call</div>
+                    <div class="text-sm font-extrabold text-white">+91 8101637161</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-300">Chat →</span>
+              </a>
+
+              <a href="mailto:wasimkhan300399@gmail.com?subject=EventQR%20Live%20Booking%20Inquiry%20-%20SakiiEvent" class="flex items-center justify-between rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 hover:bg-amber-500/20 transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-obsidian font-extrabold text-sm">✉️</span>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold uppercase text-amber-300">Direct Email Booking</div>
+                    <div class="truncate text-xs sm:text-sm font-extrabold text-white">wasimkhan300399@gmail.com</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-amber-300 shrink-0">Mail →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="eventBookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Event Booking Details</span>
+                <span class="rounded-lg bg-amber-500/15 px-2.5 py-1 text-xs font-extrabold text-amber-300">SakiiEvent Live</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name / Studio Name *</label>
+                  <input id="bookName" type="text" required placeholder="e.g., Rahul Sharma" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Phone / WhatsApp *</label>
+                  <input id="bookPhone" type="tel" required placeholder="e.g., +91 98765 43210" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Event Type *</label>
+                  <select id="bookEventType" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+                    <option value="Wedding & Reception">Wedding &amp; Reception</option>
+                    <option value="Engagement / Sangeet">Engagement / Sangeet</option>
+                    <option value="Birthday / Anniversary">Birthday / Anniversary</option>
+                    <option value="Corporate Gala / Event">Corporate Gala / Event</option>
+                    <option value="Photography Studio Booking">Photography Studio Booking</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Event Date *</label>
+                  <input id="bookDate" type="date" required class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">City / Venue *</label>
+                  <input id="bookCity" type="text" required placeholder="e.g., Midnapore / Kolkata / Jaipur" class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Platform</label>
+                  <input id="bookPackage" type="text" readonly value="SakiiEvent — EventQR Live Hub" class="w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs font-bold text-amber-300 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button type="submit" data-channel="whatsapp" onclick="setBookingChannel('whatsapp')" class="flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-4 py-3.5 text-sm font-extrabold text-obsidian shadow-lg hover:bg-emerald-400 transition">
+                  <span>💬 Book via WhatsApp</span>
+                </button>
+                <button type="submit" data-channel="email" onclick="setBookingChannel('email')" class="gold-btn flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm shadow-lg">
+                  <span>✉️ Book via Email</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="bookingConfirmationBox" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 sm:p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-obsidian text-lg font-extrabold">✓</div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">Booking Summary Ready!</h3>
+                  <p class="text-xs text-emerald-300">Send directly to SakiiEvent via WhatsApp or Email below</p>
+                </div>
+              </div>
+
+              <div id="bookingSummaryText" class="rounded-xl border border-white/10 bg-obsidian/80 p-3.5 text-xs leading-relaxed text-slate-200 whitespace-pre-line font-mono"></div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <a id="directWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-3 py-2.5 text-xs font-extrabold text-obsidian hover:bg-emerald-400">
+                  <span>💬 WhatsApp 8101637161</span>
+                </a>
+                <a id="directEmailLink" href="#" class="gold-btn flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs">
+                  <span>✉️ Email SakiiEvent</span>
+                </a>
+                <button onclick="copyBookingDetails()" id="copyBookingBtn" class="rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-bold text-white hover:bg-white/20">
+                  📋 Copy Details
+                </button>
+              </div>
+
+              <div class="text-center">
+                <button onclick="resetBookingForm()" class="text-xs font-semibold text-slate-400 underline hover:text-white">
+                  Edit or Submit Another Event
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#06080C] py-10 text-center text-xs text-slate-400">
+    <div class="mx-auto max-w-7xl px-4 space-y-2">
+      <div class="text-base font-extrabold text-white">EventQR <span class="text-amber-400">Live</span> <span class="text-slate-400 font-medium">by</span> <span class="text-amber-300">SakiiEvent</span></div>
+      <p>Live Event Hub • Studio Media Router • Guest QR Experience • Post-Event Memory Report</p>
+      <p class="text-slate-300">
+        📞 WhatsApp / Call: <a href="tel:+918101637161" class="text-amber-400 font-bold">8101637161</a> • ✉️ Email: <a href="mailto:wasimkhan300399@gmail.com" class="text-amber-400 font-bold">wasimkhan300399@gmail.com</a>
+      </p>
+      <p class="pt-2 text-slate-500">© 2026 SakiiEvent. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM QUICK-BOOKING BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-40 flex sm:hidden items-center justify-between gap-2 border-t border-white/15 bg-[#090B10]/95 px-3.5 py-2.5 backdrop-blur-xl">
+    <div>
+      <div class="text-[10px] font-bold uppercase text-amber-400">SakiiEvent</div>
+      <div class="text-xs font-extrabold text-white">EventQR Live Hub</div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="https://wa.me/918101637161?text=Hi%20SakiiEvent%2C%20I%20want%20to%20book%20EventQR%20Live%20for%20my%20upcoming%20event." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500 px-3 py-2 text-xs font-extrabold text-obsidian">
+        💬 WhatsApp
+      </a>
+      <a href="#book-now" class="gold-btn rounded-xl px-3.5 py-2 text-xs">
+        Book Event
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL 1: QR STANDEE PREVIEW MODAL -->
+  <div id="qrStandeeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl border border-amber-500/30 bg-[#111520] p-6 text-center shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">SakiiEvent QR Standee</span>
+        <button onclick="closeQrModal()" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/20">✕</button>
+      </div>
+      <div class="mt-5 mx-auto w-44 h-44 rounded-2xl bg-white p-3.5 flex flex-col items-center justify-center shadow-inner">
+        <svg viewBox="0 0 100 100" class="w-36 h-36 text-obsidian">
+          <rect x="5" y="5" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+          <rect x="13" y="13" width="12" height="12" fill="currentColor"/>
+          <rect x="67" y="5" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+          <rect x="75" y="13" width="12" height="12" fill="currentColor"/>
+          <rect x="5" y="67" width="28" height="28" fill="none" stroke="currentColor" stroke-width="6"/>
+          <rect x="13" y="75" width="12" height="12" fill="currentColor"/>
+          <rect x="42" y="10" width="8" height="8" fill="currentColor"/>
+          <rect x="42" y="26" width="16" height="8" fill="currentColor"/>
+          <rect x="10" y="44" width="16" height="8" fill="currentColor"/>
+          <rect x="36" y="42" width="12" height="12" fill="currentColor"/>
+          <rect x="56" y="44" width="8" height="16" fill="currentColor"/>
+          <rect x="74" y="42" width="18" height="8" fill="currentColor"/>
+          <rect x="44" y="66" width="12" height="12" fill="currentColor"/>
+          <rect x="66" y="68" width="10" height="22" fill="currentColor"/>
+          <rect x="82" y="76" width="12" height="14" fill="currentColor"/>
+        </svg>
+      </div>
+      <h4 class="mt-4 text-lg font-extrabold text-white">Scan to Enter Live Event</h4>
+      <p class="mt-1 text-xs text-slate-300">Zero app download. Instant access to live photos, decoration albums, invitation, feast &amp; wishes.</p>
+      <button onclick="closeQrModal()" class="gold-btn mt-5 w-full rounded-xl py-2.5 text-xs">Back to Demo</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: POST-EVENT CLIENT REPORT MODAL -->
+  <div id="clientReportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-amber-500/30 bg-[#FAF7F2] text-stone-900 p-5 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+        <div>
+          <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800">SakiiEvent Memory Deliverable</span>
+          <h3 class="mt-1 font-serif text-xl sm:text-2xl font-bold text-stone-900">A &amp; S Royal Wedding — Event Wrap-Up</h3>
+        </div>
+        <button onclick="closeReportModal()" class="rounded-xl bg-stone-200 px-3 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-300">✕ Close</button>
+      </div>
+
+      <div class="mt-4 space-y-4 text-xs">
+        <p class="text-stone-600 leading-relaxed">
+          Thank you for celebrating with <strong>SakiiEvent — EventQR Live</strong>. Below is your complete post-event archive summary documenting every photo, video, guest interaction, and blessing shared during your celebration.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Total Photos Uploaded</div>
+            <div class="text-xl font-extrabold text-stone-900 mt-0.5">1,480</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Total Videos Published</div>
+            <div class="text-xl font-extrabold text-stone-900 mt-0.5">94</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Total Guest Downloads</div>
+            <div class="text-xl font-extrabold text-amber-700 mt-0.5">4,620</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Comments &amp; Wishes</div>
+            <div class="text-xl font-extrabold text-rose-600 mt-0.5">312</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Total Likes &amp; Loves</div>
+            <div class="text-xl font-extrabold text-pink-600 mt-0.5">6,890</div>
+          </div>
+          <div class="rounded-2xl bg-white border border-stone-200 p-3">
+            <div class="text-stone-500">Unique QR Guests</div>
+            <div class="text-xl font-extrabold text-emerald-700 mt-0.5">840</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <button onclick="copyReportSummary()" id="copyReportBtn" class="rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-xs font-bold text-stone-800 hover:bg-stone-100">
+          📋 Copy Summary
+        </button>
+        <button onclick="closeReportModal()" class="gold-btn rounded-xl px-5 py-2.5 text-xs">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FULLSCREEN SCREENSHOT LIGHTBOX MODAL (AUTO-DETECTS .jpg / .png / .webp / .jpeg) -->
+  <div id="appScreenModal" onclick="if(event.target===this) closeAppScreenModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl rounded-3xl border border-amber-500/30 bg-[#111520] p-4 sm:p-6 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-5 items-center max-h-[92vh] overflow-y-auto">
+      <button onclick="closeAppScreenModal()" class="absolute top-3.5 right-3.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white hover:bg-white/20">✕</button>
+
+      <!-- Left Image Preview -->
+      <div class="md:col-span-6 flex items-center justify-center rounded-2xl bg-obsidian/90 border border-white/10 p-3">
+        <img id="modalScreenImg" src="" alt="App Screen Preview" class="max-h-[65vh] w-auto rounded-2xl object-contain shadow-xl" />
+      </div>
+
+      <!-- Right Feature Breakdown -->
+      <div class="md:col-span-6 space-y-3.5 text-left pr-2">
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-[11px] font-bold text-amber-300">
+          <span id="modalScreenNum">Screen 01 / 11</span>
+          <span>•</span>
+          <span id="modalScreenFile" class="font-mono text-[10px] text-slate-300">assets/home1</span>
+        </div>
+
+        <h3 id="modalScreenTitle" class="text-xl sm:text-2xl font-extrabold text-white">Live Event Home Hub</h3>
+        <p id="modalScreenDesc" class="text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+
+        <div id="modalScreenBullets" class="space-y-2 pt-1 text-xs text-slate-200"></div>
+
+        <div class="pt-3 flex items-center justify-between gap-2 border-t border-white/10">
+          <button onclick="stepAppScreen(-1)" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/10">
+            ← Previous
+          </button>
+          <button onclick="stepAppScreen(1)" class="gold-btn rounded-xl px-5 py-2.5 text-xs">
+            Next Screen →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+  <script>
+    // Auto-fallback image loader: checks .jpg -> .png -> .jpeg -> .webp inside assets/ folder
+    const imgExtensions = ['jpg', 'png', 'jpeg', 'webp'];
+
+    function loadSmartImage(imgEl, baseName, extIndex = 0) {
+      if (extIndex >= imgExtensions.length) {
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove('hidden');
+          imgEl.nextElementSibling.classList.add('flex');
+        }
+        return;
+      }
+      imgEl.onerror = function() {
+        loadSmartImage(imgEl, baseName, extIndex + 1);
+      };
+      imgEl.src = `./assets/${baseName}.${imgExtensions[extIndex]}`;
+    }
+
+    // 11 Real App Screenshots organized into your exact 4 categories & filenames inside "assets/"
+    const appScreenshotsData = [
+      // 1. HOME & MENU (4 images: home1, home2, home3, menu)
+      {
+        num: '01',
+        baseName: 'home1',
+        category: 'home-menu',
+        badge: 'Home & Menu',
+        title: 'Home Screen — Live Event Hero & Countdown',
+        shortDesc: 'QR scan karte hi guests ko Live Event banner, ceremony countdown aur instant Watch Highlights dikhta hai.',
+        fullDesc: 'Guest bina kisi app download ke seedha event ke live home hub me enter karte hain. Top banner par live ceremony timer aur quick action buttons milte hain.',
+        highlights: ['Live Ceremony Countdown Timer', 'Watch Highlights & Our Story Buttons', 'Instant Zero-App QR Access'],
+        gradient: 'from-amber-600/30 to-stone-900'
+      },
+      {
+        num: '02',
+        baseName: 'home2',
+        category: 'home-menu',
+        badge: 'Home & Menu',
+        title: 'Home Screen — Gallery & Trending Preview',
+        shortDesc: 'Home screen par hi Photos aur Videos ke live counters aur Trending Most Loved Moments cards dikhte hain.',
+        fullDesc: 'Guests ko photos aur videos dhundhne ki zarurat nahi padti—home page par hi updated image/video counts aur trending highlights ek tap me khulte hain.',
+        highlights: ['Live Photos & Videos Count Cards', 'Updated Today Status Badge', 'Trending Most Loved Moments'],
+        gradient: 'from-orange-500/25 to-stone-900'
+      },
+      {
+        num: '03',
+        baseName: 'home3',
+        category: 'home-menu',
+        badge: 'Home & Menu',
+        title: 'Home Screen — Trending & Ceremony Albums',
+        shortDesc: 'Home scroll karne par Most Loved, Most Viewed aur Wedding, Haldi, Reception ke organized albums milte hain.',
+        fullDesc: 'Har ceremony ka alag album card (Wedding, Haldi, Reception, Decoration) home screen par cleanly arrange rehta hai.',
+        highlights: ['Most Loved & Most Viewed Cards', 'Ceremony-Wise Quick Album Cards', 'Bottom Navigation Bar (Home, Gallery, Videos, Invite)'],
+        gradient: 'from-rose-500/25 to-stone-900'
+      },
+      {
+        num: '04',
+        baseName: 'menu',
+        category: 'home-menu',
+        badge: 'Home & Menu',
+        title: 'One-Tap Smart Side Menu Drawer',
+        shortDesc: 'Top-right menu icon se guests Invitation, Family, Guest Book, Food Menu aur Settings par turant ja sakte hain.',
+        fullDesc: 'Clean aur luxury slide-over drawer jo guests ko poore event ke har module tak bina kisi confusion ke pahunchata hai.',
+        highlights: ['Premium Invitation Direct Access', 'Bride & Groom Family Directory', 'Guest Book, Food Menu & Preferences'],
+        gradient: 'from-amber-500/25 to-slate-900'
+      },
+
+      // 2. INVITE & FAMILY (2 images: invite, family)
+      {
+        num: '05',
+        baseName: 'invite',
+        category: 'invite-family',
+        badge: 'Invite & Family',
+        title: 'Royal Digital Wedding Invitation',
+        shortDesc: 'Couple names, custom blessing message, event date, exact timing aur venue details ek royal card format me.',
+        fullDesc: 'Paper card kho jaane ki tension khatam. Guests kabhi bhi apne phone me official invitation, ceremony date, time aur venue location check kar sakte hain.',
+        highlights: ['Custom Couple Monogram & Theme', 'Clear Date, Time & Venue Cards', 'Instant Shareable With Family'],
+        gradient: 'from-rose-500/25 to-amber-900/30'
+      },
+      {
+        num: '06',
+        baseName: 'family',
+        category: 'invite-family',
+        badge: 'Invite & Family',
+        title: 'Meet Our Beautiful Family',
+        shortDesc: 'Bride aur Groom dono parivaaron ke members ka warm introduction—24 Members, 2 Families, Together.',
+        fullDesc: 'Naye guests aur rishtedaron ke liye Bride Family aur Groom Family ke mukhya sadasyon ka photo aur relation ke saath sundar parichay.',
+        highlights: ['Family Member Counter Overview', 'Separate Bride & Groom Family Sections', 'Photo Cards With Relations'],
+        gradient: 'from-orange-500/25 to-stone-900'
+      },
+
+      // 3. PHOTO, DECOR & CINEMATIC (3 images: photo, decor, cinematic)
+      {
+        num: '07',
+        baseName: 'photo',
+        category: 'photo-decor-cinematic',
+        badge: 'Photo, Decor & Cinematic',
+        title: 'Live HD Photo Gallery & Album Filters',
+        shortDesc: 'Search bar, Wedding/Haldi/Mehendi tabs, Favorites filter, views count, likes aur comments ke saath HD gallery.',
+        fullDesc: 'Photographer ke upload karte hi auto-compressed HD photos bina page refresh kiye yahan live dikhti hain. Guests apni pasandida photos like aur download kar sakte hain.',
+        highlights: ['Instant Album Filter Pills (All, Wedding, Haldi)', 'Live Views, Likes & Comment Counters', 'Favorites & Multi-Select Mode'],
+        gradient: 'from-sky-600/25 to-slate-900'
+      },
+      {
+        num: '08',
+        baseName: 'decor',
+        category: 'photo-decor-cinematic',
+        badge: 'Photo, Decor & Cinematic',
+        title: 'Dedicated Decoration Albums Drawer',
+        shortDesc: 'Wedding Stage, Floral Decoration, Lighting, Entrance, Dining aur Selfie Booth ke alag-alag curated albums.',
+        fullDesc: 'Event decorators aur couples ke liye khaas feature—har decor zone ki photos aur videos alag folder me organized rehti hain.',
+        highlights: ['Wedding Stage & Floral Albums', 'Lighting, Entrance & Dining Zones', 'Dedicated Selfie Booth Highlights'],
+        gradient: 'from-pink-500/30 to-purple-950'
+      },
+      {
+        num: '09',
+        baseName: 'cinematic',
+        category: 'photo-decor-cinematic',
+        badge: 'Photo, Decor & Cinematic',
+        title: 'Cinematic HD Films & Reels Hub',
+        shortDesc: 'Wedding highlights, Haldi reels aur candid films ek dedicated cinema-style video player interface me.',
+        fullDesc: 'Guests event ke dauran hi cinematic teasers, stage performances aur highlight films HD quality me bina buffering ke dekh sakte hain.',
+        highlights: ['HD Badge & Video Duration Preview', 'Event-Wise Video Category Filter', 'Views & Heart Reaction Tracking'],
+        gradient: 'from-fuchsia-600/30 to-slate-950'
+      },
+
+      // 4. FEAST & WISHES (2 images: food, blessing)
+      {
+        num: '10',
+        baseName: 'food',
+        category: 'feast-wishes',
+        badge: 'Feast & Wishes',
+        title: 'Interactive Digital Food Menu (Wedding Feast)',
+        shortDesc: '42 Dishes, 8 Categories aur Welcome Drinks ke saath guests ko poora catering menu phone par milta hai.',
+        fullDesc: 'Counter par bheed ya confusion ke bina guests apne mobile par Welcome Drinks, Veg specials aur popular dishes dekh sakte hain.',
+        highlights: ['Total Dishes & Category Breakdown', 'Veg / Popular Dish Badges', 'Welcome Drinks & Course Sections'],
+        gradient: 'from-amber-500/30 to-orange-950'
+      },
+      {
+        num: '11',
+        baseName: 'blessing',
+        category: 'feast-wishes',
+        badge: 'Feast & Wishes',
+        title: 'Live Guest Book & Blessings Wall',
+        shortDesc: 'Guests apni taraf se pyaare messages, 5-star ratings aur blessings post kar sakte hain jo hamesha save rehte hain.',
+        fullDesc: '248+ wishes, star ratings aur verified guest messages ek digital memory book me store hote hain jo post-event report me couple ko milte hain.',
+        highlights: ['One-Tap "Write Your Blessing" Form', 'Verified Guest Name & City Badge', 'Permanent Digital Memory Vault'],
+        gradient: 'from-pink-600/30 to-rose-950'
+      }
+    ];
+
+    let activeModalScreenIndex = 0;
+
+    function renderAppScreensGrid(filterCategory = 'all') {
+      const grid = document.getElementById('realScreensGrid');
+      if (!grid) return;
+
+      const filtered = filterCategory === 'all'
+        ? appScreenshotsData
+        : appScreenshotsData.filter(s => s.category === filterCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const realIdx = appScreenshotsData.findIndex(x => x.num === item.num);
+        return `
+          <div onclick="openAppScreenModal(${realIdx})" class="group cursor-pointer rounded-3xl border border-white/10 bg-[#121622] p-4 hover:border-amber-400/50 transition-all shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-bold text-amber-300">
+                  <span>#${item.num}</span>
+                  <span>•</span>
+                  <span>${item.badge}</span>
+                </span>
+                <span class="rounded-lg bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-400">assets/${item.baseName}</span>
+              </div>
+
+              <div class="relative mx-auto flex h-72 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b ${item.gradient} p-3">
+                <img
+                  data-basename="${item.baseName}"
+                  alt="${item.title}"
+                  class="smart-screen-img h-full w-auto rounded-xl object-contain shadow-2xl group-hover:scale-[1.03] transition-transform duration-300"
+                />
+                <div class="hidden flex-col items-center justify-center text-center p-4">
+                  <div class="text-3xl mb-2">📱</div>
+                  <div class="text-xs font-extrabold text-white">${item.title}</div>
+                  <div class="mt-1 rounded bg-black/50 px-2 py-1 font-mono text-[10px] text-amber-300">Save in assets/: ${item.baseName}.jpg / .png</div>
+                </div>
+
+                <div class="absolute bottom-2.5 right-2.5 rounded-full bg-black/75 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-md group-hover:bg-amber-400 group-hover:text-obsidian transition">
+                  🔍 Full View
+                </div>
+              </div>
+
+              <h3 class="mt-3.5 text-base font-extrabold text-white group-hover:text-amber-300 transition">${item.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">${item.shortDesc}</p>
+            </div>
+
+            <div class="mt-3.5 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-emerald-400 font-semibold">✓ Live Guest Feature</span>
+              <span class="font-bold text-amber-400">Tap to Inspect →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Trigger smart extension detection (.jpg / .png / .jpeg / .webp) for each rendered card
+      document.querySelectorAll('.smart-screen-img').forEach(img => {
+        loadSmartImage(img, img.getAttribute('data-basename'), 0);
+      });
+    }
+
+    function filterAppScreens(category, btnEl) {
+      document.querySelectorAll('.screen-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-obsidian', 'font-extrabold');
+        btn.classList.add('border', 'border-white/15', 'bg-white/5', 'text-slate-300', 'font-semibold');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('border', 'border-white/15', 'bg-white/5', 'text-slate-300', 'font-semibold');
+        btnEl.classList.add('bg-amber-400', 'text-obsidian', 'font-extrabold');
+      }
+      renderAppScreensGrid(category);
+    }
+
+    function openAppScreenModal(index) {
+      activeModalScreenIndex = index;
+      const item = appScreenshotsData[index];
+      if (!item) return;
+
+      document.getElementById('modalScreenNum').textContent = `Screen ${item.num} / 11`;
+      document.getElementById('modalScreenFile').textContent = `assets/${item.baseName}`;
+      document.getElementById('modalScreenTitle').textContent = item.title;
+      document.getElementById('modalScreenDesc').textContent = item.fullDesc;
+
+      const imgEl = document.getElementById('modalScreenImg');
+      imgEl.style.display = 'block';
+      loadSmartImage(imgEl, item.baseName, 0);
+
+      document.getElementById('modalScreenBullets').innerHTML = item.highlights.map(h => `
+        <div class="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2">
+          <span class="text-emerald-400 font-bold">✓</span>
+          <span>${h}</span>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('appScreenModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function stepAppScreen(delta) {
+      const nextIdx = (activeModalScreenIndex + delta + appScreenshotsData.length) % appScreenshotsData.length;
+      openAppScreenModal(nextIdx);
+    }
+
+    function closeAppScreenModal() {
+      const modal = document.getElementById('appScreenModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Unified Media Items for Interactive Phone Simulator
+    const mediaItems = [
+      { id: 1, type: 'photo', title: 'Balloon Release & Couple Walk', album: 'Wedding', decor: 'Wedding Stage', comments: 1, views: '2.5K', likes: 890, downloads: 190, liked: false, fav: true, selected: false, gradient: 'from-rose-400 via-pink-500 to-sky-700', emoji: '🎈' },
+      { id: 2, type: 'photo', title: 'Floral Table Centerpiece', album: 'Wedding', decor: 'Floral Decoration', comments: 21, views: '1.2K', likes: 340, downloads: 120, liked: false, fav: false, selected: false, gradient: 'from-emerald-600 via-teal-500 to-stone-700', emoji: '🌸' },
+      { id: 3, type: 'photo', title: 'Bridal Bouquet & Suit Detail', album: 'Reception', decor: 'Lighting', comments: 2, views: '1.8K', likes: 620, downloads: 145, liked: true, fav: true, selected: false, gradient: 'from-amber-700 via-orange-600 to-stone-900', emoji: '💐' },
+      { id: 4, type: 'photo', title: 'Hand-in-Hand Portrait', album: 'Wedding', decor: 'Entrance', comments: 22, views: '2.1K', likes: 510, downloads: 158, liked: false, fav: false, selected: false, gradient: 'from-emerald-700 via-lime-700 to-stone-900', emoji: '💍' },
+      { id: 5, type: 'photo', title: 'Golden Haldi Celebration', album: 'Haldi', decor: 'Selfie Booth', comments: 14, views: '3.1K', likes: 940, downloads: 210, liked: true, fav: true, selected: false, gradient: 'from-amber-500 via-yellow-500 to-orange-600', emoji: '🌼' },
+      { id: 6, type: 'photo', title: 'Royal Dining Pavilion', album: 'Reception', decor: 'Dining', comments: 9, views: '1.6K', likes: 430, downloads: 112, liked: false, fav: false, selected: false, gradient: 'from-purple-700 via-indigo-700 to-slate-900', emoji: '🍽️' },
+      { id: 7, type: 'video', title: 'Wedding Stage Highlights Film', album: 'Wedding', decor: 'Wedding Stage', comments: 18, views: '4.2K', likes: 1120, downloads: 265, liked: true, fav: true, selected: false, gradient: 'from-purple-800 via-fuchsia-700 to-rose-800', emoji: '🎬' },
+      { id: 8, type: 'video', title: 'Haldi & Floral Decor Reel', album: 'Haldi', decor: 'Floral Decoration', comments: 11, views: '2.8K', likes: 760, downloads: 184, liked: false, fav: false, selected: false, gradient: 'from-amber-600 via-rose-600 to-purple-800', emoji: '🎥' },
+      { id: 9, type: 'video', title: 'Reception Lighting & Entrance', album: 'Reception', decor: 'Lighting', comments: 7, views: '1.9K', likes: 540, downloads: 132, liked: false, fav: false, selected: false, gradient: 'from-indigo-800 via-blue-700 to-slate-900', emoji: '✨' },
+      { id: 10, type: 'video', title: 'Dining & Selfie Booth Moments', album: 'Reception', decor: 'Selfie Booth', comments: 15, views: '2.3K', likes: 685, downloads: 150, liked: false, fav: true, selected: false, gradient: 'from-pink-700 via-rose-600 to-amber-700', emoji: '📹' }
+    ];
+
+    let totalLivePhotos = 245;
+    let totalLiveVideos = 32;
+    let currentMediaType = 'photos';
+    let currentMediaAlbum = 'All';
+    let currentDecorFilter = '';
+    let onlyFavorites = false;
+    let selectMode = false;
+    let currentLightboxItem = null;
+    let selectedBookingChannel = 'whatsapp';
+    let latestFormattedBooking = '';
+
+    const subTabTitles = {
+      invite: { title: 'Premium Invitation', sub: 'View Invitation' },
+      family: { title: 'Family', sub: 'Bride & Groom Family' },
+      feast: { title: 'Food Menu', sub: "Today's Special" },
+      wishes: { title: 'Guest Book', sub: 'Leave Your Wishes' },
+      settings: { title: 'Settings', sub: 'Application Preferences' }
+    };
+
+    function closeAllDrawers() {
+      document.getElementById('homeMenuDrawerOverlay').classList.add('hidden');
+      document.getElementById('decorMenuDrawerOverlay').classList.add('hidden');
+    }
+
+    function openHomeMenuDrawer() {
+      closeAllDrawers();
+      document.getElementById('homeMenuDrawerOverlay').classList.remove('hidden');
+    }
+
+    function openDecorDrawer() {
+      closeAllDrawers();
+      document.getElementById('decorMenuDrawerOverlay').classList.remove('hidden');
+    }
+
+    function navigateFromHomeDrawer(targetTab) {
+      closeAllDrawers();
+      switchGuestTab(targetTab);
+    }
+
+    function selectDecorAlbumFromDrawer(decorName) {
+      closeAllDrawers();
+      currentDecorFilter = decorName;
+      currentMediaAlbum = 'All';
+      switchToMediaScreen(currentMediaType);
+      renderUnifiedMedia();
+    }
+
+    function openMediaBrowser(mediaType = 'photos', albumFilter = 'All') {
+      closeAllDrawers();
+      currentMediaType = mediaType;
+      currentMediaAlbum = albumFilter;
+      currentDecorFilter = '';
+      switchToMediaScreen(mediaType);
+      syncAlbumPillStyles();
+      renderUnifiedMedia();
+    }
+
+    function switchToMediaScreen(mediaType) {
+      ['home', 'media', 'invite', 'family', 'feast', 'wishes', 'settings'].forEach(t => {
+        const el = document.getElementById(`guest-tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== 'media');
+      });
+
+      document.getElementById('phoneHomeHeader').classList.add('hidden');
+      document.getElementById('phoneHomeHeader').classList.remove('flex');
+      document.getElementById('phoneSubHeader').classList.add('hidden');
+      document.getElementById('phoneSubHeader').classList.remove('flex');
+
+      const mediaHeader = document.getElementById('phoneMediaHeader');
+      mediaHeader.classList.remove('hidden');
+      mediaHeader.classList.add('flex');
+
+      const eventTitle = document.getElementById('phoneEventTitle').textContent || 'A & S WEDDING';
+      document.getElementById('mediaHeaderTitle').textContent = eventTitle.toUpperCase();
+      document.getElementById('mediaHeaderSubtitle').textContent =
+        mediaType === 'videos' ? 'Browse all wedding videos' : 'Browse all memories';
+
+      updateBottomNavActive(mediaType === 'videos' ? 'videos' : 'gallery');
+      document.getElementById('phoneScreenBody').scrollTop = 0;
+    }
+
+    function switchGuestTab(tabName) {
+      closeAllDrawers();
+      closeGuestLightbox();
+
+      ['home', 'media', 'invite', 'family', 'feast', 'wishes', 'settings'].forEach(t => {
+        const el = document.getElementById(`guest-tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+      });
+
+      const homeHeader = document.getElementById('phoneHomeHeader');
+      const mediaHeader = document.getElementById('phoneMediaHeader');
+      const subHeader = document.getElementById('phoneSubHeader');
+
+      mediaHeader.classList.add('hidden');
+      mediaHeader.classList.remove('flex');
+
+      if (tabName === 'home') {
+        homeHeader.classList.remove('hidden');
+        homeHeader.classList.add('flex');
+        subHeader.classList.add('hidden');
+        subHeader.classList.remove('flex');
+        updateBottomNavActive('home');
+      } else {
+        homeHeader.classList.add('hidden');
+        homeHeader.classList.remove('flex');
+        subHeader.classList.remove('hidden');
+        subHeader.classList.add('flex');
+
+        const meta = subTabTitles[tabName] || { title: 'Event Section', sub: 'A & S Wedding' };
+        document.getElementById('phoneSubTitle').textContent = meta.title;
+        document.getElementById('phoneSubSubtitle').textContent = meta.sub;
+        updateBottomNavActive(tabName === 'invite' ? 'invite' : 'home');
+      }
+
+      document.getElementById('phoneScreenBody').scrollTop = 0;
+    }
+
+    function goBackGuestHome() {
+      closeAllDrawers();
+      closeGuestLightbox();
+      switchGuestTab('home');
+    }
+
+    function updateBottomNavActive(activeKey) {
+      document.querySelectorAll('.guest-nav-btn').forEach(btn => {
+        btn.classList.remove('text-rose-500', 'font-bold');
+        btn.classList.add('text-stone-500', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`nav-btn-${activeKey}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-stone-500', 'font-medium');
+        activeBtn.classList.add('text-rose-500', 'font-bold');
+      }
+    }
+
+    function setMediaAlbumFilter(album) {
+      currentMediaAlbum = album;
+      currentDecorFilter = '';
+      syncAlbumPillStyles();
+      renderUnifiedMedia();
+    }
+
+    function syncAlbumPillStyles() {
+      document.querySelectorAll('.media-pill').forEach(btn => {
+        const isMatch = !currentDecorFilter && btn.getAttribute('data-album') === currentMediaAlbum;
+        if (isMatch) {
+          btn.classList.remove('bg-white', 'text-stone-700', 'text-pink-700', 'border', 'border-stone-200', 'border-pink-200');
+          btn.classList.add('bg-amber-500', 'text-white');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-white');
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+        }
+      });
+    }
+
+    function toggleFavoritesFilter() {
+      onlyFavorites = !onlyFavorites;
+      const btn = document.getElementById('favoritesFilterBtn');
+      if (onlyFavorites) {
+        btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-700');
+      } else {
+        btn.classList.remove('border-rose-400', 'bg-rose-50', 'text-rose-700');
+      }
+      renderUnifiedMedia();
+    }
+
+    function toggleSelectMode() {
+      selectMode = !selectMode;
+      const btn = document.getElementById('selectModeBtn');
+      btn.textContent = selectMode ? 'Done' : 'Select';
+      renderUnifiedMedia();
+    }
+
+    function toggleItemSelected(id) {
+      const item = mediaItems.find(x => x.id === id);
+      if (item) {
+        item.selected = !item.selected;
+        renderUnifiedMedia();
+      }
+    }
+
+    function clearMediaContext() {
+      currentDecorFilter = '';
+      currentMediaAlbum = 'All';
+      onlyFavorites = false;
+      document.getElementById('mediaSearchInput').value = '';
+      syncAlbumPillStyles();
+      renderUnifiedMedia();
+    }
+
+    function renderUnifiedMedia() {
+      const grid = document.getElementById('unifiedMediaGrid');
+      const contextBar = document.getElementById('activeMediaContextBar');
+      const contextText = document.getElementById('activeMediaContextText');
+      if (!grid) return;
+
+      const query = (document.getElementById('mediaSearchInput').value || '').trim().toLowerCase();
+
+      const filtered = mediaItems.filter(item => {
+        if (currentMediaType === 'videos' && item.type !== 'video') return false;
+        if (currentMediaType === 'photos' && item.type !== 'photo') return false;
+
+        if (currentDecorFilter) {
+          if (item.decor !== currentDecorFilter) return false;
+        } else if (currentMediaAlbum === 'Decoration') {
+          if (!item.decor) return false;
+        } else if (currentMediaAlbum !== 'All') {
+          if (item.album !== currentMediaAlbum) return false;
+        }
+
+        if (onlyFavorites && !item.fav && !item.liked) return false;
+
+        if (query) {
+          const hay = `${item.title} ${item.album} ${item.decor}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (currentDecorFilter || currentMediaType === 'videos' || currentMediaAlbum !== 'All') {
+        contextBar.classList.remove('hidden');
+        contextBar.classList.add('flex');
+        const label = currentDecorFilter
+          ? `Decoration: ${currentDecorFilter}`
+          : `${currentMediaType === 'videos' ? 'Videos' : 'Photos'} • ${currentMediaAlbum}`;
+        contextText.textContent = label;
+      } else {
+        contextBar.classList.add('hidden');
+        contextBar.classList.remove('flex');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 rounded-2xl border border-stone-200 bg-white p-5 text-center text-xs text-stone-500">No items match this filter. Tap "Reset" above.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="${selectMode ? `toggleItemSelected(${item.id})` : `openGuestLightbox(${item.id})`}" class="group cursor-pointer relative h-44 rounded-2xl overflow-hidden bg-gradient-to-br ${item.gradient} shadow-sm border-2 ${item.selected ? 'border-amber-500' : 'border-white'}">
+          <div class="absolute top-2 right-2 z-10 inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 text-[9px] font-bold text-white backdrop-blur-xs">
+            <span>💬</span>
+            <span>${item.comments}</span>
+          </div>
+
+          ${item.type === 'video' ? `
+            <div class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-bold text-amber-300">
+              <span>▶ HD</span>
+            </div>
+          ` : ''}
+
+          <div class="flex h-full flex-col items-center justify-center p-3 text-center text-white">
+            <div class="text-3xl drop-shadow">${item.emoji}</div>
+            <div class="mt-1.5 text-[11px] font-extrabold leading-tight drop-shadow">${item.title}</div>
+            <div class="mt-0.5 rounded-full bg-black/30 px-2 py-0.5 text-[8px] font-semibold text-white/90">${item.decor || item.album}</div>
+          </div>
+
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/75 via-black/35 to-transparent px-2.5 py-2 text-[9px] font-bold text-white">
+            <span>👁 ${item.views}</span>
+            <button type="button" onclick="event.stopPropagation(); quickLikeMedia(${item.id})" class="inline-flex items-center gap-0.5 hover:scale-110 transition">
+              <span>${item.liked ? '❤️' : '♡'}</span>
+              <span>${item.likes}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function quickLikeMedia(id) {
+      const item = mediaItems.find(x => x.id === id);
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes += item.liked ? 1 : -1;
+      renderUnifiedMedia();
+    }
+
+    function openGuestLightbox(id) {
+      const item = mediaItems.find(x => x.id === id);
+      if (!item) return;
+      currentLightboxItem = item;
+
+      document.getElementById('lightboxBadge').textContent = item.decor || item.album;
+      document.getElementById('lightboxEmoji').textContent = item.emoji;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxLikesCount').textContent = item.likes;
+      document.getElementById('lightboxDownloadsCount').textContent = `(${item.downloads})`;
+
+      const overlay = document.getElementById('guestLightboxOverlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeGuestLightbox() {
+      const overlay = document.getElementById('guestLightboxOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function toggleLightboxLike() {
+      if (!currentLightboxItem) return;
+      currentLightboxItem.liked = !currentLightboxItem.liked;
+      currentLightboxItem.likes += currentLightboxItem.liked ? 1 : -1;
+      document.getElementById('lightboxLikesCount').textContent = currentLightboxItem.likes;
+      renderUnifiedMedia();
+    }
+
+    function downloadFromLightbox() {
+      if (!currentLightboxItem) return;
+      currentLightboxItem.downloads += 1;
+      document.getElementById('lightboxDownloadsCount').textContent = `(${currentLightboxItem.downloads})`;
+      renderUnifiedMedia();
+    }
+
+    function addTestGuestWish() {
+      const nameInput = document.getElementById('testGuestName');
+      const msgInput = document.getElementById('testGuestMsg');
+      const feed = document.getElementById('guestWishesFeed');
+      if (!msgInput || !feed) return;
+
+      const name = (nameInput.value || 'Guest VIP').trim();
+      const msg = msgInput.value.trim();
+      if (!msg) return;
+
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl border border-amber-300 bg-amber-50/70 p-2.5 sync-flash';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-stone-900">${escapeHtml(name)} ✓</span>
+          <span class="text-[9px] font-bold text-emerald-700">Live • Just now</span>
+        </div>
+        <p class="mt-1 text-[10px] text-stone-700">${escapeHtml(msg)}</p>
+      `;
+      feed.prepend(card);
+      msgInput.value = '';
+    }
+
+    function triggerLiveStudioPush() {
+      const titleInput = document.getElementById('simEventTitleInput').value.trim() || 'A & S Royal Wedding';
+      const stageInput = document.getElementById('simStageInput').value.trim() || 'Grand Sangeet & Reception Night';
+      const destination = document.getElementById('simDestinationSelect').value;
+      const batchAdd = parseInt(document.getElementById('simBatchCount').value, 10) || 12;
+
+      totalLivePhotos += batchAdd;
+
+      document.getElementById('syncedBannerTitle').textContent = titleInput;
+      document.getElementById('syncedStageText').textContent = stageInput;
+      document.getElementById('syncedDestinationText').textContent = destination;
+      document.getElementById('syncedPhotoTotalText').textContent = `${totalLivePhotos} HD Photos`;
+
+      document.getElementById('phoneEventTitle').textContent = titleInput.toUpperCase();
+      document.getElementById('phoneHeroHeading').textContent = titleInput;
+      document.getElementById('phoneCeremonyName').textContent = stageInput;
+      document.getElementById('livePhotoCount').textContent = totalLivePhotos;
+
+      const outputCard = document.getElementById('liveSyncOutputCard');
+      outputCard.classList.remove('sync-flash');
+      void outputCard.offsetWidth;
+      outputCard.classList.add('sync-flash');
+
+      const toast = document.getElementById('pushToastBanner');
+      toast.classList.remove('hidden');
+      toast.textContent = `✅ Pushed +${batchAdd} HD photos to "${destination}" & updated live guest screens!`;
+
+      document.getElementById('syncStatusMessage').innerHTML =
+        `<span class="text-emerald-400 font-semibold">✓ Live push completed at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>`;
+    }
+
+    function setBookingChannel(channel) {
+      selectedBookingChannel = channel;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('bookName').value.trim();
+      const phone = document.getElementById('bookPhone').value.trim();
+      const eventType = document.getElementById('bookEventType').value;
+      const date = document.getElementById('bookDate').value;
+      const city = document.getElementById('bookCity').value.trim();
+      const pkg = document.getElementById('bookPackage').value;
+
+      latestFormattedBooking =
+        `🏛️ *NEW EVENT BOOKING — SakiiEvent (EventQR Live)*\n` +
+        `• *Client / Studio:* ${name}\n` +
+        `• *Client Phone:* ${phone}\n` +
+        `• *Event Type:* ${eventType}\n` +
+        `• *Event Date:* ${date}\n` +
+        `• *City / Venue:* ${city}\n` +
+        `• *Platform:* ${pkg}`;
+
+      const waUrl = `https://wa.me/918101637161?text=${encodeURIComponent(latestFormattedBooking)}`;
+      const mailSubject = `New EventQR Live Booking (${eventType} - ${date}) — SakiiEvent`;
+      const mailBody = latestFormattedBooking.replace(/\*/g, '');
+      const mailtoUrl = `mailto:wasimkhan300399@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      document.getElementById('eventBookingForm').classList.add('hidden');
+      const confirmBox = document.getElementById('bookingConfirmationBox');
+      confirmBox.classList.remove('hidden');
+      document.getElementById('bookingSummaryText').textContent = latestFormattedBooking.replace(/\*/g, '');
+
+      document.getElementById('directWhatsAppLink').href = waUrl;
+      document.getElementById('directEmailLink').href = mailtoUrl;
+
+      if (selectedBookingChannel === 'whatsapp') {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = mailtoUrl;
+      }
+    }
+
+    function copyBookingDetails() {
+      if (!latestFormattedBooking) return;
+      const temp = document.createElement('textarea');
+      temp.value = latestFormattedBooking.replace(/\*/g, '');
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const btn = document.getElementById('copyBookingBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy Details'; }, 2500);
+    }
+
+    function resetBookingForm() {
+      document.getElementById('bookingConfirmationBox').classList.add('hidden');
+      document.getElementById('eventBookingForm').classList.remove('hidden');
+    }
+
+    function openQrModal() {
+      const m = document.getElementById('qrStandeeModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeQrModal() {
+      const m = document.getElementById('qrStandeeModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openReportModal() {
+      const m = document.getElementById('clientReportModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeReportModal() {
+      const m = document.getElementById('clientReportModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyReportSummary() {
+      const summary = 'SakiiEvent — EventQR Live Post-Event Memory Report: 1,480 Photos Uploaded | 94 Videos | 4,620 HD Downloads | 312 Guest Wishes | 840 Unique QR Guests.';
+      const tempInput = document.createElement('input');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copyReportBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy Summary'; }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    let totalSeconds = 2 * 3600 + 14 * 60 + 36;
+    setInterval(() => {
+      if (totalSeconds > 0) totalSeconds--;
+      const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('liveCountdown');
+      if (el) el.textContent = `${hrs} : ${mins} : ${secs}`;
+    }, 1000);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUnifiedMedia();
+      renderAppScreensGrid('all');
+    });
+  </script>
+</body>
+</html>
